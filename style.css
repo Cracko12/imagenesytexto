@@ -1,0 +1,149 @@
+/* =============================================
+   BASE STYLES (Mobile-first — no media query)
+   ============================================= */
+
+/* Enable smooth scrolling by default */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f4f1ec;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: #2d5a27;
+  padding: 16px 10px;
+}
+
+h1 {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 28px;
+  color: #ffffff;
+  margin: 0;
+}
+
+p {
+  font-size: 18px;
+  font-family: Georgia, serif;
+  text-align: center;
+  color: #2b2b2b;
+  max-width: 800px;
+  margin: 16px auto;
+  padding: 0 12px;
+  line-height: 1.6;
+}
+
+a {
+  color: #2d5a27;
+  text-decoration: none;
+  font-family: Georgia, serif;
+  font-weight: bold;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-family: Georgia, serif;
+}
+
+/* --- Mobile grid: single column, 10px gap --- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 10px;
+}
+
+figure {
+  margin: 0;
+  background-color: #e8e2d7;
+  border: 2px solid #8a9a6a;
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: center;
+}
+
+figure img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+figcaption {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  color: #2b2b2b;
+  padding: 8px;
+}
+
+/* =============================================
+   TABLET VIEW — fires at 772px
+   ============================================= */
+@media (min-width: 772px) {
+  /* Two-column grid */
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Circular figures */
+  figure {
+    border-radius: 50%;
+  }
+
+  /* Last figure spans both columns */
+  figure:last-child {
+    grid-column: 1 / -1;
+    border-radius: 8px; /* reset circle for wide span */
+  }
+}
+
+/* =============================================
+   LARGE SCREEN VIEW — fires at 992px
+   ============================================= */
+@media (min-width: 992px) {
+  /* Every third figure spans both columns */
+  /* 3rd, 6th, 9th figures → nth-child(3n) */
+  figure:nth-child(3n) {
+    grid-column: 1 / -1;
+  }
+
+  /* Remove border-radius from ALL figures (no max-width used) */
+  figure,
+  figure:last-child {
+    border-radius: 0;
+  }
+}
+
+/* =============================================
+   REDUCED MOTION
+   ============================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* =============================================
+   DARK COLOR SCHEME
+   (default assumed to be light)
+   ============================================= */
+@media (prefers-color-scheme: dark) {
+  figure {
+    background-color: #1e1e1e;
+    color: #f5e9a0;
+    border-color: #000000;
+  }
+
+  figcaption {
+    color: #f5e9a0;
+  }
+}
